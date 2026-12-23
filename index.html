@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<meta name="description" content="Official website of Ranabir Riyad - Music Creator, Digital Creator and Dreamer.">
+<title>Ranabir Riyad | Official Website</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#070914;
+  --cyan:#00d9ff;
+  --purple:#a855f7;
+  --pink:#fa39b8;
+  --white:#f7f7ff;
+  --muted:#a5a8bd;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+a { text-decoration:none; color:inherit; }
+
+#rain {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.65;
+}
+
+.glow-bg {
+  position:fixed;
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.13;
+  pointer-events:none;
+  z-index:0;
+  background:#007bff;
+  top:30%;
+  left:10%;
+  animation:floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-bg.two {
+  background:#d000ff;
+  left:auto;
+  right:0;
+  top:65%;
+  animation-delay:-5s;
+}
+
+@keyframes floatGlow {
+  to { transform:translate(100px,-80px) scale(1.3); }
+}
+
+header {
+  height:78px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(7,9,20,.87);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(0,217,255,.18);
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(17px,3vw,25px);
+  font-weight:800;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#fff,#e8c77c,#00d9ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.menu-btn {
+  background:none;
+  border:0;
+  color:white;
+  font-size:29px;
+  cursor:pointer;
+}
+
+nav {
+  display:flex;
+  gap:27px;
+  align-items:center;
+}
+
+nav a {
+  font-size:12px;
+  color:#c8cad8;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--cyan); }
+
+main, footer {
+  position:relative;
+  z-index:1;
+}
+
+.hero {
+  min-height:690px;
+  padding:85px 20px 75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+}
+
+.profile-wrap {
+  position:relative;
+  width:210px;
+  height:210px;
+  display:grid;
+  place-items:center;
+  margin-bottom:38px;
+}
+
+.profile-ring {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2px solid transparent;
+  background:linear-gradient(135deg,var(--cyan),#4545ff,var(--pink)) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:rotate 7s linear infinite;
+  box-shadow:0 0 22px rgba(0,217,255,.25);
+}
+
+.profile-ring::after {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+.profile {
+  width:184px;
+  height:184px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 30% 20%,#253e62,#111528 65%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 0 35px rgba(0,217,255,.15);
+}
+
+.profile span {
+  font-family:'Playfair Display',serif;
+  font-size:57px;
+  font-weight:800;
+  background:linear-gradient(135deg,#fff,var(--cyan),var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.online {
+  position:absolute;
+  width:13px;
+  height:13px;
+  background:#00e6a0;
+  border-radius:50%;
+  bottom:20px;
+  right:22px;
+  box-shadow:0 0 12px #00e6a0;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:5px;
+  font-weight:600;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,10vw,91px);
+  line-height:1.12;
+  letter-spacing:-2px;
+}
+
+.hero h1 span {
+  display:block;
+  background:linear-gradient(90deg,#00d9ff,#6375ff,#c05bff,#ff65c6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  background-size:200%;
+  animation:gradient 6s ease infinite;
+}
+
+@keyframes gradient {
+  50% { background-position:100%; }
+}
+
+.subtitle {
+  color:#c5c6d3;
+  font-size:14px;
+  letter-spacing:2px;
+  margin-top:22px;
+}
+
+.hero-desc {
+  max-width:520px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin:18px auto 28px;
+}
+
+.primary-btn {
+  padding:13px 27px;
+  border-radius:30px;
+  border:1px solid var(--cyan);
+  color:white;
+  font-size:12px;
+  background:rgba(0,217,255,.08);
+  box-shadow:0 0 18px rgba(0,217,255,.12);
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:var(--cyan);
+  color:#06101b;
+  box-shadow:0 0 25px var(--cyan);
+}
+
+section {
+  padding:75px 8%;
+}
+
+.section-title {
+  text-align:center;
+  margin-bottom:43px;
+}
+
+.section-title small {
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:10px;
+}
+
+.section-title h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,43px);
+  margin-top:9px;
+}
+
+.section-title p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.about-card {
+  max-width:800px;
+  margin:auto;
+  padding:32px;
+  border:1px solid rgba(0,217,255,.17);
+  background:linear-gradient(135deg,rgba(16,25,48,.8),rgba(20,13,37,.7));
+  border-radius:18px;
+  text-align:center;
+}
+
+.about-card p {
+  font-size:13px;
+  line-height:2.2;
+  color:#b9bdcf;
+}
+
+.social-grid {
+  max-width:950px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.social-card {
+  padding:23px 15px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(20,24,43,.7);
+  border-radius:15px;
+  text-align:center;
+  transition:.35s;
+}
+
+.social-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--cyan);
+  box-shadow:0 8px 30px rgba(0,217,255,.1);
+}
+
+.social-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 13px;
+  border-radius:14px;
+  font-size:21px;
+  font-weight:700;
+  color:white;
+  background:linear-gradient(135deg,#162b4a,#30204c);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.social-card h3 {
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.social-card p {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.visit {
+  display:inline-block;
+  margin-top:13px;
+  color:var(--cyan);
+  font-size:11px;
+}
+
+.quote {
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+  padding:35px 20px;
+  border-top:1px solid rgba(168,85,247,.25);
+  border-bottom:1px solid rgba(0,217,255,.25);
+}
+
+.quote p {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,4vw,27px);
+  line-height:1.8;
+  color:#e5e5f1;
+}
+
+.quote span {
+  display:block;
+  color:var(--cyan);
+  font-size:11px;
+  margin-top:16px;
+  letter-spacing:3px;
+}
+
+footer {
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:rgba(4,5,13,.8);
+}
+
+.footer-logo {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:800;
+}
+
+footer p {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:12px;
+  line-height:2;
+}
+
+@keyframes rotate {
+  to { transform:rotate(360deg); }
+}
+
+@media(max-width:650px) {
+  header { height:68px; padding:0 5%; }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    padding:22px;
+    flex-direction:column;
+    background:#0b0d1b;
+    border-bottom:1px solid rgba(0,217,255,.2);
+  }
+
+  nav.open { display:flex; }
+
+  .hero { min-height:650px; padding-top:65px; }
+
+  .profile-wrap {
+    width:190px;
+    height:190px;
+  }
+
+  .profile { width:166px; height:166px; }
+
+  .social-grid { grid-template-columns:repeat(2,1fr); }
+
+  section { padding:60px 6%; }
+
+  .about-card { padding:25px 18px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="rain"></canvas>
+<div class="glow-bg"></div>
+<div class="glow-bg two"></div>
+
+<header>
+  <a href="#home" class="logo">RR. RANABIR RIYAD</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <nav id="nav">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#social">SOCIAL MEDIA</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="profile-wrap">
+    <div class="profile-ring"></div>
+    <div class="profile">
+      <!-- Your personal photo can be added here later -->
+      <span>RR</span>
+    </div>
+    <div class="online"></div>
+  </div>
+
+  <div class="eyebrow">WELCOME TO MY OFFICIAL WEBSITE</div>
+
+  <h1>RANABIR <span>RIYAD.</span></h1>
+
+  <div class="subtitle">
+    Music Creator · Digital Creator · Dreamer
+  </div>
+
+  <p class="hero-desc">
+    Welcome to my digital world.
+    Explore my creative journey, music,
+    videos and official social media platforms.
+  </p>
+
+  <a class="primary-btn" href="#social">EXPLORE MY WORLD &nbsp; ↗</a>
+
+</section>
+
+<section id="about">
+
+  <div class="section-title">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+    <p>A little introduction to my world.</p>
+  </div>
+
+  <div class="about-card">
+    <p>
+      I am Ranabir Riyad, a music and digital content creator.
+      I enjoy expressing ideas through music, videos and creative
+      digital projects. This website is my official space to share
+      my work and connect with the world through creativity.
+    </p>
+  </div>
+
+</section>
+
+<section id="social">
+
+  <div class="section-title">
+    <small>FIND ME ONLINE</small>
+    <h2>My Social World</h2>
+    <p>Follow my official platforms and explore my creations.</p>
+  </div>
+
+  <div class="social-grid">
+
+    <a class="social-card"
+       href="https://www.facebook.com/share/1KrWbgQgbT/"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">f</div>
+      <h3>Facebook</h3>
+      <p>Official Profile</p>
+      <span class="visit">VISIT PROFILE ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://youtube.com/@ranabirriyad-1"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">▶</div>
+      <h3>Music YouTube</h3>
+      <p>Music & Lo-fi</p>
+      <span class="visit">WATCH CHANNEL ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://youtube.com/@nurqalyaofficial"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">▶</div>
+      <h3>Islamic YouTube</h3>
+      <p>Nur Qalya Official</p>
+      <span class="visit">WATCH CHANNEL ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://www.tiktok.com/@ranabirr"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">♪</div>
+      <h3>TikTok</h3>
+      <p>Dialogue & Videos</p>
+      <span class="visit">WATCH VIDEOS ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://vm.tiktok.com/ZS9aQSkw5Yqfw-76Nqm/"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">♪</div>
+      <h3>Islamic TikTok</h3>
+      <p>Islamic Content</p>
+      <span class="visit">WATCH VIDEOS ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://pin.it/4EypLg6si"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">P</div>
+      <h3>Pinterest</h3>
+      <p>Creative Inspiration</p>
+      <span class="visit">EXPLORE ↗</span>
+    </a>
+
+    <a class="social-card"
+       href="https://www.snapchat.com/add/ranabirri"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">👻</div>
+      <h3>Snapchat</h3>
+      <p>Official Account</p>
+      <span class="visit">CONNECT ↗</span>
+    </a>
+
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    <p>
+      "Creativity is not just about making something.
+      It's about expressing who you are."
+    </p>
+    <span>— RANABIR RIYAD</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">RR. RANABIR RIYAD</div>
+  <p>Music Creator · Digital Creator · Dreamer</p>
+  <p>© 2026 Ranabir Riyad. All Rights Reserved.</p>
+  <p>Official Personal Website</p>
+</footer>
+
+<script>
+// Mobile navigation
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  menuBtn.textContent = nav.classList.contains('open') ? '✕' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.textContent = '☰';
+  });
+});
+
+// Live neon rain animation
+const canvas = document.getElementById('rain');
+const ctx = canvas.getContext('2d');
+
+let drops = [];
+let width, height;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+
+  drops = Array.from(
+    {length: Math.min(65, Math.floor(width / 7))},
+    () => ({
+      x:Math.random() * width,
+      y:Math.random() * height,
+      length:Math.random() * 13 + 7,
+      speed:Math.random() * 2 + 1,
+      color:Math.random() > .5 ? '#00d9ff' : '#c45cff',
+      opacity:Math.random() * .4 + .15
+    })
+  );
+}
+
+function animate() {
+  ctx.clearRect(0,0,width,height);
+
+  drops.forEach(d => {
+    ctx.beginPath();
+    ctx.moveTo(d.x,d.y);
+    ctx.lineTo(d.x-2,d.y+d.length);
+    ctx.strokeStyle=d.color;
+    ctx.globalAlpha=d.opacity;
+    ctx.lineWidth=1.2;
+    ctx.shadowBlur=8;
+    ctx.shadowColor=d.color;
+    ctx.stroke();
+
+    d.y += d.speed;
+
+    if(d.y > height + 20) {
+      d.y = -20;
+      d.x = Math.random() * width;
+    }
+  });
+
+  ctx.globalAlpha=1;
+  ctx.shadowBlur=0;
+  requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener('resize',resize);
+animate();
+</script>
+
+</body>
+</html>
